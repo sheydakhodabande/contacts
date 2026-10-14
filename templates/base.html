@@ -1274,6 +1274,7 @@
 
             <!-- Search Area -->
             <section class="search-section">
+                <form method="get" action="{% url 'contact_search' %}">
 
                 <div class="search-box">
 
@@ -1295,9 +1296,11 @@
                         class="search-input"
                         placeholder="جستجوی نام، شماره تلفن یا ایمیل..."
                         aria-label="جستجوی مخاطبین"
+                        name="query"
                     >
 
                 </div>
+                </form>
 
             </section>
 

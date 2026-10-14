@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}جستجو{% endblock %}
+
+{% block content %}
+<h1>نتایج جستجو برای "{{ query }}"</h1>
+{%if query%}
+نتایج جستجو برای "{{ query }}" شامل {{ contacts.count }} مورد یافت شده است.
+
+{% endif %}
+<br>
+{% for contact in contacts %}
+    <h2>
+        <a href="{% url 'contact_detail' contact.slug %}">
+            {{ contact.first_name }} {{ contact.last_name }}
+        </a>
+    </h2>
+    <p>{{ contact.phone_number }}</p>
+
+    {%empty%}
+        <p>هیچ نتیجه‌ای یافت نشد.</p>
+
+{% endfor %}
+{% endblock %}

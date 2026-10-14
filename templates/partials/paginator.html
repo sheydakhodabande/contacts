@@ -1,0 +1,37 @@
+{% comment %} <div>
+{% if page.has_previous %}
+<a href='?page={{page.previous_page_number}}'>prev</a>
+{% endif %}
+</div>
+<div>
+page = {{page.number}}
+</div>
+<div>
+{%if page.has_next%}
+<a href='?page={{page.next_page_number}}'>next</a>
+{%endif%}
+</div> {% endcomment %}
+
+
+
+
+<div class="pagination">
+
+    {% if page.has_previous %}
+        <a href="?page={{ page.previous_page_number }}">
+            قبلی
+        </a>
+    {% endif %}
+
+    <span>
+        صفحه {{ page.number }} از {{ page.paginator.num_pages }}
+    </span>
+
+    {% if page.has_next %}
+        <a href="?page={{ page.next_page_number }}">
+            بعدی
+        </a>
+    {% endif %}
+
+</div>
+

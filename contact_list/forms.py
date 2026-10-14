@@ -43,3 +43,11 @@ class ContactForm(forms.ModelForm):
         )
 
         return phone
+
+
+class SearchForm(forms.Form):
+    query = forms.CharField(
+        label='جستجو',
+        max_length=100,
+        required=False
+    )

@@ -190,6 +190,9 @@
         </div>
 
     {% endif %}
-
+{% include "partials/paginator.html" %}
+{% if is_paginated %}
+    {% include "partials/paginator.html" with page=page_obj %}
+{% endif %}
 {% endblock content %}
 ```
