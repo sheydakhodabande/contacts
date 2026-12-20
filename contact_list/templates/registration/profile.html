@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+
+{% block title %}پروفایل{% endblock %}
+
+{% block page_heading %}پروفایل کاربری{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>اطلاعات حساب کاربری</h2>
+
+    {% if account.photo %}
+        <img src="{{ account.photo.url }}" alt="تصویر پروفایل"
+             width="120">
+    {% endif %}
+
+    <p>نام کاربری: {{ user.username }}</p>
+    <p>نام: {{ user.first_name }}</p>
+    <p>نام خانوادگی: {{ user.last_name }}</p>
+    <p>ایمیل: {{ user.email }}</p>
+    <p>شغل: {{ account.job }}</p>
+    <p>تاریخ تولد: {{ account.date_of_birth }}</p>
+    <p>درباره من: {{ account.bio }}</p>
+
+    <a href="{% url 'edit_profile' %}">ویرایش پروفایل</a>
+</div>
+{% endblock %}

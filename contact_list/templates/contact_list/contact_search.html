@@ -1,24 +1,266 @@
+
 {% extends "base.html" %}
 
-{% block title %}جستجو{% endblock %}
+{% block title %}
+    نتایج جستجو
+{% endblock title %}
+
+
+{% block page_header %}
+    <div class="page-header">
+        <h1 class="page-heading">
+            نتایج جستجو
+        </h1>
+
+        <p class="page-description">
+            {% if query %}
+                نتایج جستجو برای «{{ query }}»
+            {% else %}
+                مخاطب موردنظر خود را جستجو کنید.
+            {% endif %}
+        </p>
+    </div>
+{% endblock page_header %}
+
+
+{% block extra_css %}
+<style>
+    .search-summary {
+        color: var(--text-secondary, #68777d);
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .search-result {
+        background: var(--surface, #fff);
+        border: 1px solid var(--border, #e8edef);
+        border-radius: 20px;
+        box-shadow: var(--shadow-sm);
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    .search-result-header {
+        margin-bottom: 14px;
+    }
+
+    .search-result-name {
+        color: var(--text-primary, #263238);
+        font-size: 17px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .search-result-name:hover {
+        color: var(--primary, #315c68);
+    }
+
+    .search-result-phone {
+        color: var(--text-secondary, #68777d);
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .search-result-category {
+        color: var(--text-muted, #78858b);
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .matched-images {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 200px));
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .matched-image {
+        min-width: 0;
+        padding: 10px;
+        background: var(--background, #f7f9fa);
+        border-radius: 12px;
+    }
+
+    .matched-image-title {
+        color: var(--text-primary, #263238);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .matched-image img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 9px;
+        display: block;
+    }
+
+    .search-result-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border, #e8edef);
+    }
+
+    .search-result-actions .btn {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .search-empty {
+        text-align: center;
+        padding: 35px 20px;
+        background: var(--surface, #fff);
+        border: 1px solid var(--border, #e8edef);
+        border-radius: 20px;
+        box-shadow: var(--shadow-sm);
+        color: var(--text-secondary, #68777d);
+    }
+
+    .search-empty p {
+        margin-bottom: 18px;
+    }
+
+    @media (max-width: 480px) {
+        .search-result-actions {
+            flex-direction: column;
+        }
+
+        .search-result-actions .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock extra_css %}
+
 
 {% block content %}
-<h1>نتایج جستجو برای "{{ query }}"</h1>
-{%if query%}
-نتایج جستجو برای "{{ query }}" شامل {{ contacts.count }} مورد یافت شده است.
 
-{% endif %}
-<br>
-{% for contact in contacts %}
-    <h2>
-        <a href="{% url 'contact_detail' contact.slug %}">
-            {{ contact.first_name }} {{ contact.last_name }}
-        </a>
-    </h2>
-    <p>{{ contact.phone_number }}</p>
+    {% if not query %}
 
-    {%empty%}
-        <p>هیچ نتیجه‌ای یافت نشد.</p>
+        <div class="search-empty">
+            <p>
+                برای مشاهده نتایج، عبارت موردنظر خود را در قسمت جستجو وارد کنید.
+            </p>
 
-{% endfor %}
-{% endblock %}
+            <a href="{% url 'contact_list' %}" class="btn btn-secondary">
+                بازگشت به لیست مخاطبین
+            </a>
+        </div>
+
+    {% else %}
+
+        <p class="search-summary">
+            تعداد
+            <strong>{{ contacts.count }}</strong>
+            مخاطب پیدا شد.
+        </p>
+
+
+        {% for contact in contacts %}
+
+            <article class="search-result">
+
+                <div class="search-result-header">
+
+                    <h2>
+                        <a
+                            href="{% url 'contact_detail' contact.slug %}"
+                            class="search-result-name"
+                        >
+                            {{ contact.first_name }}
+                            {{ contact.last_name|default:"" }}
+                        </a>
+                    </h2>
+
+                    <p class="search-result-phone">
+                        شماره تلفن:
+                        {{ contact.phone_number }}
+                    </p>
+
+                    <p class="search-result-category">
+                        دسته‌بندی:
+                        {{ contact.get_category_display }}
+                    </p>
+
+                </div>
+
+
+                <!-- تصاویر مرتبط با عبارت جستجو -->
+                {% with contact.images.all as images %}
+
+                    {% for image in images %}
+
+                        {% if query|lower in image.title|lower %}
+
+                            <div class="matched-images">
+
+                                <div class="matched-image">
+
+                                    <p class="matched-image-title">
+                                        {{ image.title }}
+                                    </p>
+
+                                    {% if image.image_file %}
+                                        <img
+                                            src="{{ image.image_file.url }}"
+                                            alt="{{ image.title }}"
+                                        >
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% endwith %}
+
+
+                <!-- عملیات مخاطب -->
+                <div class="search-result-actions">
+
+                    <a
+                        href="{% url 'contact_detail' contact.slug %}"
+                        class="btn btn-secondary"
+                    >
+                        مشاهده جزئیات
+                    </a>
+
+                    <a
+                        href="{% url 'contact_update' contact.slug %}"
+                        class="btn btn-primary"
+                    >
+                        ویرایش
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="search-empty">
+
+                <p>
+                    هیچ نتیجه‌ای برای جستجوی «{{ query }}» یافت نشد.
+                </p>
+
+                <a href="{% url 'contact_list' %}" class="btn btn-secondary">
+                    بازگشت به لیست مخاطبین
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endblock content %}

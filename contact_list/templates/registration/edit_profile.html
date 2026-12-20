@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+
+{% block title %}ویرایش پروفایل{% endblock %}
+
+{% block page_heading %}ویرایش اطلاعات حساب{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>ویرایش پروفایل</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <h3>اطلاعات کاربری</h3>
+        {{ user_form.as_p }}
+
+        <h3>اطلاعات تکمیلی</h3>
+        {{ account_form.as_p }}
+
+        <button type="submit">ذخیره تغییرات</button>
+    </form>
+
+    <a href="{% url 'profile' %}">بازگشت به پروفایل</a>
+</div>
+{% endblock %}

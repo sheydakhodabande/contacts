@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    حذف مخاطب
+{% endblock title %}
+
+{% block page_header %}
+    <div class="page-header">
+        <h1 class="page-heading">حذف مخاطب</h1>
+        <p class="page-description">
+            تأیید حذف مخاطب از فهرست شما
+        </p>
+    </div>
+{% endblock page_header %}
+
+{% block content %}
+
+<section class="card" style="max-width: 600px; margin: 0 auto;">
+
+    <h2>آیا از حذف این مخاطب مطمئن هستید؟</h2>
+
+    <p style="margin: 20px 0;">
+        مخاطب
+        <strong>{{ contact.first_name }} {{ contact.last_name|default:"" }}</strong>
+        حذف خواهد شد.
+    </p>
+
+    <p style="color: #c0392b; margin-bottom: 20px;">
+        تمام تصاویر مربوط به این مخاطب نیز حذف می‌شوند.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger">
+            بله، حذف شود
+        </button>
+
+        <a href="{% url 'contact_detail' contact.slug %}"
+           class="btn btn-secondary">
+            انصراف
+        </a>
+    </form>
+
+</section>
+
+{% endblock content %}

@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+
+{% block title %}ثبت‌نام{% endblock %}
+
+{% block page_heading %}ایجاد حساب کاربری{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>ثبت‌نام در دفترچه مخاطبین</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">ثبت‌نام</button>
+    </form>
+
+    <p>
+        قبلاً حساب ساخته‌اید؟
+        <a href="{% url 'login' %}">وارد شوید</a>
+    </p>
+</div>
+{% endblock %}

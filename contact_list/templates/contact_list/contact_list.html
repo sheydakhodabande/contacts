@@ -1,9 +1,130 @@
-```html
+
 {% extends "base.html" %}
 
 {% block title %}
     لیست مخاطبین
 {% endblock title %}
+
+
+{% block page_header %}
+    <div class="page-header">
+        <h1 class="page-heading">
+            مخاطبین من
+        </h1>
+
+        <p class="page-description">
+            فهرست مخاطبین ثبت‌شده خود را مشاهده و مدیریت کنید.
+        </p>
+    </div>
+{% endblock page_header %}
+
+
+{% block extra_css %}
+<style>
+    .contact-avatar-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+        display: block;
+    }
+
+    .contact-card-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .contact-info {
+        min-width: 0;
+    }
+
+    .contact-name {
+        display: block;
+        color: var(--text-primary);
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-bottom: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-name:hover {
+        color: var(--primary);
+    }
+
+    .contact-role {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .contact-detail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-detail-icon {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: var(--background);
+        color: var(--primary);
+    }
+
+    .contact-detail-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .contact-card {
+        min-width: 0;
+    }
+
+    .contact-card-top .contact-avatar {
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+    .contact-card-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+    }
+
+    .contact-card-actions .btn {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    @media (max-width: 480px) {
+        .contact-card-top {
+            gap: 10px;
+        }
+
+        .contact-card-actions {
+            flex-direction: column;
+        }
+
+        .contact-card-actions .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock extra_css %}
 
 
 {% block content %}
@@ -18,25 +139,41 @@
 
                     <div class="contact-card-top">
 
-                        <!-- Avatar -->
+                        <!-- تصویر مخاطب -->
                         <div class="contact-avatar">
 
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <circle cx="12" cy="8" r="4"></circle>
-                                <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
-                            </svg>
+                            {% with contact.images.all|first as image %}
+
+                                {% if image and image.image_file %}
+
+                                    <img
+                                        src="{{ image.image_file.url }}"
+                                        alt="{{ contact.first_name }} {{ contact.last_name|default:'' }}"
+                                        class="contact-avatar-image"
+                                    >
+
+                                {% else %}
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <circle cx="12" cy="8" r="4"></circle>
+                                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                                    </svg>
+
+                                {% endif %}
+
+                            {% endwith %}
 
                         </div>
 
 
-                        <!-- Name -->
+                        <!-- نام مخاطب -->
                         <div class="contact-info">
 
                             <a
@@ -51,7 +188,7 @@
                             </a>
 
                             <div class="contact-role">
-                                مخاطب
+                                {{ contact.get_category_display }}
                             </div>
 
                         </div>
@@ -59,14 +196,13 @@
                     </div>
 
 
-                    <!-- Contact Details -->
+                    <!-- اطلاعات مخاطب -->
                     <div class="contact-details">
 
-                        <!-- Phone -->
+                        <!-- شماره تماس -->
                         <div class="contact-detail">
 
                             <div class="contact-detail-icon">
-
                                 <svg
                                     viewBox="0 0 24 24"
                                     fill="none"
@@ -89,7 +225,6 @@
                                     A2 2 0 0 1 22 16.92z">
                                     </path>
                                 </svg>
-
                             </div>
 
                             <span>
@@ -99,11 +234,10 @@
                         </div>
 
 
-                        <!-- Created Date -->
+                        <!-- تاریخ ثبت مخاطب -->
                         <div class="contact-detail">
 
                             <div class="contact-detail-icon">
-
                                 <svg
                                     viewBox="0 0 24 24"
                                     fill="none"
@@ -121,28 +255,10 @@
                                         ry="2"
                                     ></rect>
 
-                                    <line
-                                        x1="16"
-                                        y1="2"
-                                        x2="16"
-                                        y2="6"
-                                    ></line>
-
-                                    <line
-                                        x1="8"
-                                        y1="2"
-                                        x2="8"
-                                        y2="6"
-                                    ></line>
-
-                                    <line
-                                        x1="3"
-                                        y1="10"
-                                        x2="21"
-                                        y2="10"
-                                    ></line>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
                                 </svg>
-
                             </div>
 
                             <span>
@@ -153,18 +269,54 @@
 
                     </div>
 
+
+                    <!-- عملیات مخاطب -->
+                    <div class="contact-card-actions">
+
+                        <a
+                            href="{% url 'contact_detail' contact.slug %}"
+                            class="btn btn-secondary"
+                        >
+                            مشاهده جزئیات
+                        </a>
+
+                        <a
+                            href="{% url 'contact_update' contact.slug %}"
+                            class="btn btn-primary"
+                        >
+                            ویرایش
+                        </a>
+
+                        <a
+                            href="{% url 'contact_delete' contact.slug %}"
+                            class="btn btn-danger"
+                        >
+                            حذف
+                        </a>
+
+                    </div>
+
                 </article>
 
             {% endfor %}
 
         </div>
 
+
+        <!-- صفحه‌بندی -->
+        {% if is_paginated %}
+
+            {% include "partials/paginator.html" with page=page_obj %}
+
+        {% endif %}
+
+
     {% else %}
 
+        <!-- حالت خالی -->
         <div class="empty-state">
 
             <div class="empty-icon">
-
                 <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -176,7 +328,6 @@
                     <circle cx="12" cy="8" r="4"></circle>
                     <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
                 </svg>
-
             </div>
 
             <h2 class="empty-title">
@@ -187,12 +338,12 @@
                 اولین مخاطب خود را اضافه کنید تا در این بخش نمایش داده شود.
             </p>
 
+            <a href="{% url 'contact_create' %}" class="btn btn-primary">
+                افزودن مخاطب
+            </a>
+
         </div>
 
     {% endif %}
-{% include "partials/paginator.html" %}
-{% if is_paginated %}
-    {% include "partials/paginator.html" with page=page_obj %}
-{% endif %}
+
 {% endblock content %}
-```

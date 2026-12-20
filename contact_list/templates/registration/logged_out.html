@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+
+{% block title %}خروج از حساب{% endblock %}
+
+{% block page_heading %}خروج از حساب کاربری{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 550px; margin: 2rem auto; text-align: center; padding: 2rem;">
+    <h2>با موفقیت خارج شدید</h2>
+
+    <p>
+        از اینکه از دفترچه مخاطبین استفاده کردید متشکریم.
+    </p>
+
+    <a href="{% url 'login' %}" class="btn">
+        ورود مجدد
+    </a>
+</div>
+{% endblock %}

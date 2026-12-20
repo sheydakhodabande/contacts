@@ -1,14 +1,287 @@
-{% extends 'base.html' %}
+
+{% extends "base.html" %}
 
 {% block title %}
-    {{ contact.first_name }} {{ contact.last_name }} - جزئیات
-{% endblock %}
+    {{ contact.first_name }} {{ contact.last_name }} - جزئیات مخاطب
+{% endblock title %}
+
+
+{% block page_header %}
+    <div class="page-header">
+        <h1 class="page-heading">
+            جزئیات مخاطب
+        </h1>
+
+        <p class="page-description">
+            اطلاعات و تصاویر ثبت‌شده برای این مخاطب
+        </p>
+    </div>
+{% endblock page_header %}
+
+
+{% block extra_css %}
+<style>
+    .detail-card {
+        background: var(--surface, #ffffff);
+        border: 1px solid var(--border, #e8edef);
+        border-radius: 22px;
+        box-shadow: var(--shadow-sm);
+        padding: 24px;
+        margin-bottom: 28px;
+    }
+
+    .detail-card-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--text-primary, #263238);
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .detail-item {
+        padding: 14px;
+        background: var(--background, #f7f9fa);
+        border-radius: 10px;
+        min-width: 0;
+    }
+
+    .detail-label {
+        display: block;
+        color: var(--text-muted, #78858b);
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .detail-value {
+        color: var(--text-primary, #263238);
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .images-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .contact-image-card {
+        background: var(--surface, #ffffff);
+        border: 1px solid var(--border, #e8edef);
+        border-radius: 18px;
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+    }
+
+    .contact-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        background: var(--background, #f7f9fa);
+    }
+
+    .contact-image-content {
+        padding: 16px;
+    }
+
+    .contact-image-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-primary, #263238);
+        margin-bottom: 8px;
+    }
+
+    .contact-image-description {
+        color: var(--text-secondary, #68777d);
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 12px;
+    }
+
+    .contact-image-date {
+        color: var(--text-muted, #78858b);
+        font-size: 12px;
+    }
+
+    .images-empty {
+        text-align: center;
+        padding: 35px 20px;
+        background: var(--background, #f7f9fa);
+        border-radius: 12px;
+        color: var(--text-muted, #78858b);
+        font-size: 14px;
+    }
+
+    .detail-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-card {
+            padding: 18px;
+        }
+
+        .detail-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .detail-actions .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock extra_css %}
+
 
 {% block content %}
-    <h1>جزئیات مخاطب</h1>
-    <p><strong>نام:</strong> {{ contact.first_name }}</p>
-    <p><strong>نام خانوادگی:</strong> {{ contact.last_name }}</p>
-    <p><strong>شماره تلفن:</strong> {{ contact.phone_number }}</p>
-    <p><strong>تاریخ ایجاد:</strong> {{ contact.created_at }}</p>
-    <p><strong>آخرین ویرایش:</strong> {{ contact.updated_at }}</p>
-{% endblock %}
+
+    <!-- اطلاعات مخاطب -->
+    <section class="detail-card">
+
+        <h2 class="detail-card-title">
+            اطلاعات شخصی
+        </h2>
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <span class="detail-label">نام</span>
+                <div class="detail-value">
+                    {{ contact.first_name|default:"—" }}
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">نام خانوادگی</span>
+                <div class="detail-value">
+                    {{ contact.last_name|default:"—" }}
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">شماره تلفن</span>
+                <div class="detail-value">
+                    {{ contact.phone_number|default:"—" }}
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">دسته‌بندی</span>
+                <div class="detail-value">
+                    {{ contact.get_category_display }}
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">تاریخ ایجاد</span>
+                <div class="detail-value">
+                    {{ contact.created_at|date:"Y/m/d H:i" }}
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">آخرین ویرایش</span>
+                <div class="detail-value">
+                    {{ contact.updated_at|date:"Y/m/d H:i" }}
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- تصاویر مخاطب -->
+    <section class="detail-card">
+
+        <h2 class="detail-card-title">
+            تصاویر مخاطب
+        </h2>
+
+        <div class="images-grid">
+
+            {% for image in contact.images.all %}
+
+                {% if image.image_file %}
+
+                    <article class="contact-image-card">
+
+                        <img
+                            src="{{ image.image_file.url }}"
+                            alt="{{ image.title }}"
+                            class="contact-image"
+                        >
+
+                        <div class="contact-image-content">
+
+                            <h3 class="contact-image-title">
+                                {{ image.title|default:"بدون عنوان" }}
+                            </h3>
+
+                            {% if image.description %}
+                                <p class="contact-image-description">
+                                    {{ image.description }}
+                                </p>
+                            {% endif %}
+
+                            <div class="contact-image-date">
+                                تاریخ افزودن:
+                                {{ image.created_at|date:"Y/m/d H:i" }}
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endif %}
+
+            {% empty %}
+
+                <div class="images-empty">
+                    هنوز تصویری برای این مخاطب ثبت نشده است.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- دکمه‌های عملیات -->
+    <div class="detail-actions">
+
+        <a href="{% url 'contact_update' contact.slug %}"
+           class="btn btn-primary">
+            ویرایش مخاطب
+        </a>
+
+        <a href="{% url 'contact_delete' contact.slug %}"
+           class="btn btn-danger">
+            حذف مخاطب
+        </a>
+
+        <a href="{% url 'contact_list' %}"
+           class="btn btn-secondary">
+            بازگشت به لیست مخاطبین
+        </a>
+
+    </div>
+
+{% endblock content %}

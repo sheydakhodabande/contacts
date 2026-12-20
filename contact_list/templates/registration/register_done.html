@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block title %}ثبت‌نام موفق{% endblock %}
+
+{% block page_heading %}ثبت‌نام موفق{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 550px; margin: 2rem auto; text-align: center; padding: 2rem;">
+    <h2>حساب کاربری شما ساخته شد!</h2>
+
+    <p>
+        ثبت‌نام شما با موفقیت انجام شد.
+        اکنون می‌توانید از دفترچه مخاطبین خود استفاده کنید.
+    </p>
+
+    <a href="{% url 'login' %}" class="btn">
+        ورود به حساب کاربری
+    </a>
+</div>
+{% endblock %}

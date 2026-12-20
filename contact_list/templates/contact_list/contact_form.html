@@ -1,42 +1,221 @@
+
 {% extends "base.html" %}
 
-
 {% block title %}
-    افزودن مخاطب
+    {{ title|default:"افزودن مخاطب" }}
 {% endblock title %}
+
+
+{% block page_header %}
+    <div class="page-header">
+        <h1 class="page-heading">
+            {{ title|default:"افزودن مخاطب جدید" }}
+        </h1>
+
+        <p class="page-description">
+            اطلاعات مخاطب و تصاویر مربوط به او را وارد کنید.
+        </p>
+    </div>
+{% endblock page_header %}
+
+
+{% block extra_css %}
+<style>
+    .create-contact-card {
+        max-width: 750px;
+        margin: 0 auto;
+    }
+
+    .create-contact-card form p {
+        margin-bottom: 20px;
+    }
+
+    .create-contact-card form label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-primary, #263238);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .create-contact-card form input,
+    .create-contact-card form textarea,
+    .create-contact-card form select {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--border, #e0e6e8);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--text-primary, #263238);
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .create-contact-card form input:focus,
+    .create-contact-card form textarea:focus,
+    .create-contact-card form select:focus {
+        border-color: var(--primary, #315c68);
+        box-shadow: 0 0 0 3px rgba(136, 99, 180, 0.16);
+    }
+
+    .create-contact-card form textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .create-contact-card form .helptext {
+        display: block;
+        margin-top: 6px;
+        color: var(--text-muted, #78858b);
+        font-size: 12px;
+    }
+
+    .create-contact-card form .errorlist {
+        margin: 7px 0;
+        padding-right: 20px;
+        color: #c0392b;
+        font-size: 13px;
+    }
+
+    .image-section {
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid var(--border, #e0e6e8);
+    }
+
+    .image-section h2 {
+        margin-bottom: 8px;
+        font-size: 18px;
+        color: var(--text-primary, #263238);
+    }
+
+    .image-description {
+        margin-bottom: 20px;
+        color: var(--text-muted, #78858b);
+        font-size: 13px;
+    }
+
+    .image-form {
+        padding: 18px;
+        margin-bottom: 15px;
+        border: 1px solid var(--border, #e0e6e8);
+        border-radius: 12px;
+        background: var(--surface-soft, #fbf9fe);
+    }
+
+    .current-image {
+        margin-bottom: 15px;
+    }
+
+    .current-image img {
+        width: 120px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .delete-image {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #c0392b;
+        font-size: 13px;
+    }
+
+    .delete-image input {
+        width: auto !important;
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+
+    @media (max-width: 480px) {
+        .form-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .form-actions .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock extra_css %}
 
 
 {% block content %}
 
-    <section class="content-section">
+<section class="card create-contact-card">
 
-        <div class="card">
+    <form method="post" enctype="multipart/form-data">
 
-            <h2 class="page-title">
-                افزودن مخاطب جدید
-            </h2>
+        {% csrf_token %}
 
-            <p class="page-description">
-                اطلاعات مخاطب جدید را وارد کنید.
-            </p>
+        <h2>اطلاعات مخاطب</h2>
+
+        {{ form.as_p }}
 
 
-            <form method="post">
+        {% if formset %}
+            <div class="image-section">
 
-                {% csrf_token %}
+                <h2>تصاویر مخاطب</h2>
 
-                {{ form.as_p }}
+                <p class="image-description">
+                    می‌توانید برای این مخاطب چند تصویر اضافه کنید.
+                </p>
 
-                <div>
-                    <button type="submit" class="btn btn-primary">
-                        ثبت مخاطب
-                    </button>
-                </div>
+                {{ formset.management_form }}
 
-            </form>
+                {% for image_form in formset %}
+
+                    <div class="image-form">
+
+                        {% if image_form.instance.pk and image_form.instance.image_file %}
+                            <div class="current-image">
+                                <img src="{{ image_form.instance.image_file.url }}"
+                                     alt="{{ image_form.instance.title }}">
+                            </div>
+                        {% endif %}
+
+                        {{ image_form.as_p }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+        {% endif %}
+
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+                {% if contact %}
+                    ذخیره تغییرات
+                {% else %}
+                    ثبت مخاطب
+                {% endif %}
+            </button>
+
+            <a href="{% url 'contact_list' %}" class="btn btn-secondary">
+                انصراف
+            </a>
 
         </div>
 
-    </section>
+    </form>
+
+</section>
 
 {% endblock content %}

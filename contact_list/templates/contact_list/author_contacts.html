@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block title %}مخاطبین {{ profile_user.username }}{% endblock %}
+
+{% block page_heading %}
+مخاطبین {{ profile_user.username }}
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if contacts %}
+        <div class="contact-list">
+            {% for contact in contacts %}
+                <div class="contact-item">
+                    <h3>
+                        <a href="{{ contact.get_absolute_url }}">
+                            {{ contact.first_name }} {{ contact.last_name|default:"" }}
+                        </a>
+                    </h3>
+
+                    <p>شماره تلفن: {{ contact.phone_number }}</p>
+                    <p>دسته‌بندی: {{ contact.get_category_display }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>هنوز مخاطبی ثبت نشده است.</p>
+    {% endif %}
+</div>
+{% endblock %}
